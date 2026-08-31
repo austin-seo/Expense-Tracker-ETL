@@ -12,7 +12,7 @@ Keeping these as separate functions means you can start with option 2
 """
 
 from pathlib import Path
-
+from datetime import date
 import pandas as pd
 
 
@@ -21,9 +21,10 @@ def save_to_local_csv(df: pd.DataFrame, output_path: str) -> None:
     Semi-automated path: write clean data to a local CSV you can
     manually copy/paste or import into Google Sheets.
     """
-    # TODO: Path(output_path).parent.mkdir(parents=True, exist_ok=True)
-    # TODO: df.to_csv(output_path, index=False)
-    raise NotImplementedError
+    Path(output_path).parent.mkdir(parents=True, exist_ok=True)
+    df.to_csv(output_path, index=False)
+    print(f"Saved clean data to {output_path}")
+    return None
 
 
 def get_google_sheet_client(credentials_path: str):
@@ -75,7 +76,7 @@ def load(df: pd.DataFrame, config: dict, mode: str = "local") -> None:
     settings = config["settings"]
 
     if mode == "local":
-        output_path = f"{settings['processed_data_dir']}/clean_transactions.csv"
+        output_path = Path.cwd()/"Data"/"processed"/f"{date.today()}_clean_transactions.csv"
         save_to_local_csv(df, output_path)
     elif mode == "sheets":
         push_to_google_sheet(

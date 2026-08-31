@@ -40,7 +40,7 @@ sources:
     file_pattern: "iq_credit_card*.csv"
     column_map:
       month: null
-      date: "Date"
+      date: "Effective Date"
       category: null
       subcategory: null
       amount: "Amount"
@@ -52,7 +52,7 @@ sources:
     file_pattern: "iq_checking*.csv"
     column_map:
       month: null
-      date: "Posting Date"
+      date: "Effective Date"
       category: null
       subcategory: null
       amount: "Amount"
